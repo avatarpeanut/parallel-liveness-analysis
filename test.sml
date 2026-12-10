@@ -570,6 +570,78 @@ val _ =
   end
 
 (* ---------------------------------------------------------------------- *)
+(* Week 3b: variable-partitioned solver                                    *)
+(* ---------------------------------------------------------------------- *)
+
+val _ =
+  let
+    (* unit_words = 1 so that even small graphs split into several slices *)
+    val configs = [(1, 1), (2, 1), (3, 1), (5, 1), (100, 1), (2, 8), (4, 8)]
+    fun one (tag, g) =
+      let
+        val p = LiveProblem.build g
+        val (seq_r, _) = SeqLiveness.solve (SeqLiveness.prepare p)
+        val oracle = LivenessSpec.oracle g
+        val prep = VarLiveness.prepare p
+      in
+        List.app
+          (fn (k, u) =>
+             let
+               val (r, {parts, evals}) = VarLiveness.solve {parts = k, unit_words = u} prep
+               val t = tag ^ " parts=" ^ Int.toString k ^ " unit=" ^ Int.toString u
+             in
+               check (t ^ ": var == baseline") (LiveProblem.equal (r, seq_r));
+               check (t ^ ": var == oracle") (LivenessSpec.equal (LiveProblem.to_solution r, oracle));
+               check_msg (t ^ ": var equations") (LiveProblem.check_equations (p, r));
+               check (t ^ ": parts within bounds") (parts >= 1 andalso parts <= Int.max (1, k));
+               check (t ^ ": evals nonnegative") (evals >= 0)
+             end)
+          configs
+      end
+  in
+    List.app (fn {name, text, ...} =>
+                case parse_opt text of NONE => () | SOME g => one ("var " ^ name, g)) examples;
+    List.app (fn i =>
+                case parse_opt (random_cfg_text_sized 8 6) of
+                  NONE => () | SOME g => one ("var rand" ^ Int.toString i, g)) (range 100);
+    List.app (fn i =>
+                case parse_opt (random_cfg_text_sized 40 300) of
+                  NONE => () | SOME g => one ("var randwide" ^ Int.toString i, g)) (range 60)
+  end
+
+(* seeding is exact and cheaper: on a chain where only the last block uses
+ * variable 0, one evaluation per block is needed, and a graph with no uses
+ * needs none *)
+val _ =
+  let
+    val n = 30
+    fun block i =
+      if i = n - 1 then "0 1 0 0" else "1 " ^ Int.toString (i + 1) ^ " 0 0"
+    val text = lines (("" ^ Int.toString n ^ " 1") :: List.tabulate (n, block))
+    val no_use = lines ["3 2", "1 1 0 1 0", "1 2 0 1 1", "0 0 1 0"]
+  in
+    (case parse_opt text of
+       NONE => ()
+     | SOME g =>
+         let
+           val (_, {evals, ...}) =
+             VarLiveness.solve {parts = 1, unit_words = 8} (VarLiveness.prepare (LiveProblem.build g))
+         in
+           check "seeded chain: one evaluation per block" (evals = n)
+         end);
+    (case parse_opt no_use of
+       NONE => ()
+     | SOME g =>
+         let
+           val (r, {evals, ...}) =
+             VarLiveness.solve {parts = 1, unit_words = 8} (VarLiveness.prepare (LiveProblem.build g))
+         in
+           check "no uses: no evaluations" (evals = 0);
+           check "no uses: everything empty" (LiveProblem.checksum r = 0)
+         end)
+  end
+
+(* ---------------------------------------------------------------------- *)
 
 val _ =
   ( print ("passed " ^ Int.toString (!passed) ^ ", failed " ^ Int.toString (!failed) ^ "\n")

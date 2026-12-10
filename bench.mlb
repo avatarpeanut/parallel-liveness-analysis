@@ -5,4 +5,5 @@ BitMatrix.sml
 LiveProblem.sml
 SeqLiveness.sml
 ParLiveness.sml
+VarLiveness.sml
 bench.sml

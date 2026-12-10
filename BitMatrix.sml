@@ -28,6 +28,12 @@ sig
    * changed. All matrices share the same universe size. *)
   val transfer: t * int * t * int * t * int * t * int -> bool
 
+  (* Word-range variants, for working on a slice [wlo, whi) of each row.
+   * Slices owned by different workers touch disjoint words. *)
+  val or_row_range: t * int * t * int * int * int -> unit  (* dst,dr,src,sr,wlo,whi *)
+  val transfer_range: t * int * t * int * t * int * t * int * int * int -> bool
+  val range_nonzero: t * int * int * int -> bool  (* (m, row, wlo, whi) *)
+
   val row_count: t * int -> int  (* number of set bits in a row *)
   val total_count: t -> int
   val row_to_list: t * int -> int list  (* ascending *)
@@ -118,6 +124,55 @@ struct
           end
     in
       go (0, false)
+    end
+
+  fun or_row_range (dst: t, dr, src: t, sr, wlo, whi) =
+    let
+      val w = #words dst
+      val dbase = dr * w
+      val sbase = sr * w
+      val d = #data dst
+      val sd = #data src
+      fun go i =
+        if i >= whi then ()
+        else
+          ( Array.update (d, dbase + i, Word64.orb (Array.sub (d, dbase + i), Array.sub (sd, sbase + i)))
+          ; go (i + 1)
+          )
+    in
+      go wlo
+    end
+
+  fun transfer_range (dst: t, dr, use: t, ur, out: t, orow, def: t, df, wlo, whi) =
+    let
+      val w = #words dst
+      val db = dr * w
+      val ub = ur * w
+      val ob = orow * w
+      val fb = df * w
+      fun go (i, changed) =
+        if i >= whi then changed
+        else
+          let
+            val nw =
+              Word64.orb (Array.sub (#data use, ub + i),
+                Word64.andb (Array.sub (#data out, ob + i),
+                  Word64.notb (Array.sub (#data def, fb + i))))
+            val old = Array.sub (#data dst, db + i)
+          in
+            if nw = old then go (i + 1, changed)
+            else (Array.update (#data dst, db + i, nw); go (i + 1, true))
+          end
+    in
+      go (wlo, false)
+    end
+
+  fun range_nonzero ({words, data, ...}: t, r, wlo, whi) =
+    let
+      val base = r * words
+      fun go i = i < whi andalso (Array.sub (data, base + i) <> zero orelse go (i + 1))
+    in
+      go wlo
     end
 
   fun popcount (w: Word64.word) : int =

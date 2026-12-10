@@ -1,6 +1,12 @@
-(* Benchmark: sequential baseline vs bulk-synchronous block-parallel.
+(* Benchmark: sequential baseline vs bulk-synchronous block-parallel vs
+ * variable-partitioned.
  *
- * Usage (MaPLe):  ./bench @mpl procs 8 -- <file.cfg> [--chunks C] [--repeat K] [--stale]
+ * Usage (MaPLe):  ./bench @mpl procs 8 -- <file.cfg> [--chunks C] [--parts K] [--repeat K] [--stale]
+ *   --parts K   number of variable slices for the variable-partitioned solver
+ *               (default: 4 * procs)
+ *   --unit W    slice granularity in 64-bit words (default 8 = one cache line;
+ *               use 1 or 2 for inputs with few variables, so they can split
+ *               into more slices)
  *   --chunks C  number of contiguous block chunks per round (default: 4 * procs)
  *   --repeat K  timed runs per solver after one warmup run (default 10)
  *   --stale     pessimistic scheduling (see ParLiveness); mainly for sequential
@@ -13,25 +19,34 @@ fun die msg = (print (msg ^ "\n"); OS.Process.exit OS.Process.failure)
 
 val procs = Concurrency.numberOfProcessors
 
-val (file, chunks, repeat, stale) =
+val (file, chunks, parts_opt, unit_w, repeat, stale) =
   let
-    fun parse (args, file, ch, rep, st) =
+    fun parse (args, file, ch, pt, un, rep, st) =
       case args of
-        [] => (file, ch, rep, st)
+        [] => (file, ch, pt, un, rep, st)
       | "--chunks" :: c :: rest =>
           (case Int.fromString c of
-             SOME x => parse (rest, file, SOME x, rep, st)
+             SOME x => parse (rest, file, SOME x, pt, un, rep, st)
            | NONE => die "bad --chunks")
+      | "--parts" :: c :: rest =>
+          (case Int.fromString c of
+             SOME x => parse (rest, file, ch, SOME x, un, rep, st)
+           | NONE => die "bad --parts")
       | "--repeat" :: k :: rest =>
           (case Int.fromString k of
-             SOME x => parse (rest, file, ch, x, st)
+             SOME x => parse (rest, file, ch, pt, un, x, st)
            | NONE => die "bad --repeat")
-      | "--stale" :: rest => parse (rest, file, ch, rep, true)
-      | f :: rest => parse (rest, SOME f, ch, rep, st)
+      | "--unit" :: c :: rest =>
+          (case Int.fromString c of
+             SOME x => parse (rest, file, ch, pt, x, rep, st)
+           | NONE => die "bad --unit")
+      | "--stale" :: rest => parse (rest, file, ch, pt, un, rep, true)
+      | f :: rest => parse (rest, SOME f, ch, pt, un, rep, st)
   in
-    case parse (CommandLine.arguments (), NONE, NONE, 10, false) of
-      (SOME f, ch, r, s) => (f, (case ch of SOME c => c | NONE => 4 * procs), r, s)
-    | _ => die "Usage: ./bench <file.cfg> [--chunks C] [--repeat K] [--stale]"
+    case parse (CommandLine.arguments (), NONE, NONE, NONE, 8, 10, false) of
+      (SOME f, ch, pt, un, r, s) =>
+        (f, (case ch of SOME c => c | NONE => 4 * procs), (case pt of SOME c => c | NONE => 4 * procs), un, r, s)
+    | _ => die "Usage: ./bench <file.cfg> [--chunks C] [--parts K] [--unit W] [--repeat K] [--stale]"
   end
 
 fun secs (t: Time.time) = Real.fmt (StringCvt.FIX (SOME 4)) (Time.toReal t)
@@ -92,3 +107,34 @@ val e2e_seq = Time.+ (Time.+ (t_parse, t_build), Time.+ (t_sorder, ms))
 val e2e_par = Time.+ (Time.+ (t_parse, t_build), Time.+ (t_porder, mp))
 val _ = print ("end2end   seq " ^ secs e2e_seq ^ " s   par " ^ secs e2e_par
                ^ " s   (parse " ^ secs t_parse ^ " + bitsets " ^ secs t_build ^ " + order + analysis)\n")
+
+(* ---- variable-partitioned solver ---- *)
+val (vprep, t_vorder) = timed (fn () => VarLiveness.prepare p)
+val vcfg_par = {parts = parts_opt, unit_words = unit_w}
+val vcfg_one = {parts = 1, unit_words = unit_w}
+
+val (var_res, var_stats) = VarLiveness.solve vcfg_par vprep
+val _ =
+  if LiveProblem.equal (seq_res, var_res) then print "check     variable-partitioned result == baseline result\n"
+  else die "check     MISMATCH between variable-partitioned and baseline results"
+val _ =
+  case LiveProblem.check_equations (p, var_res) of
+    NONE => print "check     variable-partitioned result satisfies the equations\n"
+  | SOME m => die ("check     FAILED: " ^ m)
+
+val one_times = List.tabulate (repeat, fn _ => #2 (timed (fn () => VarLiveness.solve vcfg_one vprep)))
+val var_times = List.tabulate (repeat, fn _ => #2 (timed (fn () => VarLiveness.solve vcfg_par vprep)))
+val m1 = mean one_times
+val mv = mean var_times
+val (_, one_stats) = VarLiveness.solve vcfg_one vprep
+
+fun ratio (a: Time.time, b: Time.time) = Real.fmt (StringCvt.FIX (SOME 2)) (Time.toReal a / Time.toReal b)
+
+val _ = print ("seeded    analysis mean " ^ secs m1 ^ " s  best " ^ secs (best one_times)
+               ^ " s  (sequential, seeded worklist; " ^ Int.toString (#evals one_stats) ^ " evals)\n")
+val _ = print ("var       analysis mean " ^ secs mv ^ " s  best " ^ secs (best var_times)
+               ^ " s  (" ^ Int.toString (#parts var_stats) ^ " slices, "
+               ^ Int.toString (#evals var_stats) ^ " slice-evals)\n")
+val _ = print ("speedup   var vs seq " ^ ratio (ms, mv) ^ "x   var vs seeded-seq " ^ ratio (m1, mv)
+               ^ "x   seeded-seq vs seq " ^ ratio (ms, m1) ^ "x\n")
+val _ = print ("end2end   var " ^ secs (Time.+ (Time.+ (t_parse, t_build), Time.+ (t_vorder, mv))) ^ " s\n")
