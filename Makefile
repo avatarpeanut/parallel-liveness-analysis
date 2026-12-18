@@ -14,3 +14,6 @@ bench: *.sml *.mlb lib
 
 probe: *.sml *.mlb lib
 	$(MPL) -default-type int64 -default-type word64 probe.mlb
+
+hybrid: *.sml *.mlb lib
+	$(MPL) -default-type int64 -default-type word64 hybrid.mlb

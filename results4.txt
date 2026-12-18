@@ -1,0 +1,1102 @@
+nohup: ignoring input
+# started Thu Dec 10 12:11:22 AM EST 2026   host crunchy2.cims.nyu.edu   repeat 20   numa 'numactl --interleave=all'
+ 00:11:23 up 6 days,  4:52,  2 users,  load average: 11.51, 41.38, 36.15
+### ssa_chain procs=1 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3854 s  best 0.3799 s  (20551 evals)
+par       analysis mean 0.6508 s  best 0.6410 s  (2 rounds, 41102 evals)
+speedup   0.59x (mean seq / mean par)
+end2end   seq 0.8942 s   par 1.1598 s   (parse 0.3940 + bitsets 0.1134 + order + analysis)
+relabel   variables renumbered by first use (0.0783 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4620 s  best 0.4060 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.3081 s  best 0.2842 s  (2 slices, 20619 slice-evals)
+speedup   var vs seq 1.25x   var vs seeded-seq 1.50x   seeded-seq vs seq 0.83x
+end2end   var 0.8951 s
+### ssa_chain procs=8 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4703 s  best 0.4628 s  (20551 evals)
+par       analysis mean 0.2214 s  best 0.2092 s  (3 rounds, 61653 evals)
+speedup   2.12x (mean seq / mean par)
+end2end   seq 1.5651 s   par 1.3170 s   (parse 0.9516 + bitsets 0.1410 + order + analysis)
+relabel   variables renumbered by first use (0.0964 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5699 s  best 0.5266 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.1144 s  best 0.1119 s  (16 slices, 22133 slice-evals)
+speedup   var vs seq 4.11x   var vs seeded-seq 4.98x   seeded-seq vs seq 0.83x
+end2end   var 1.3051 s
+### ssa_chain procs=30 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3979 s  best 0.3783 s  (20551 evals)
+par       analysis mean 0.1157 s  best 0.1095 s  (3 rounds, 61653 evals)
+speedup   3.44x (mean seq / mean par)
+end2end   seq 2.2761 s   par 1.9934 s   (parse 1.7627 + bitsets 0.1133 + order + analysis)
+relabel   variables renumbered by first use (0.0749 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4707 s  best 0.4438 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0845 s  best 0.0781 s  (60 slices, 26571 slice-evals)
+speedup   var vs seq 4.71x   var vs seeded-seq 5.57x   seeded-seq vs seq 0.85x
+end2end   var 2.0366 s
+### ssa_chain procs=60 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4109 s  best 0.3972 s  (20551 evals)
+par       analysis mean 0.1003 s  best 0.0933 s  (3 rounds, 61653 evals)
+speedup   4.09x (mean seq / mean par)
+end2end   seq 3.1069 s   par 2.7950 s   (parse 2.5692 + bitsets 0.1242 + order + analysis)
+relabel   variables renumbered by first use (0.0822 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4769 s  best 0.4344 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0827 s  best 0.0785 s  (120 slices, 32349 slice-evals)
+speedup   var vs seq 4.97x   var vs seeded-seq 5.77x   seeded-seq vs seq 0.86x
+end2end   var 2.8594 s
+### ssa_loops procs=1 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4524 s  best 0.4368 s  (52599 evals)
+par       analysis mean 1.0888 s  best 1.0626 s  (8 rounds, 147544 evals)
+speedup   0.42x (mean seq / mean par)
+end2end   seq 0.7723 s   par 1.4090 s   (parse 0.2581 + bitsets 0.0605 + order + analysis)
+relabel   variables renumbered by first use (0.0419 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4294 s  best 0.4197 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.3446 s  best 0.3353 s  (2 slices, 66122 slice-evals)
+speedup   var vs seq 1.31x   var vs seeded-seq 1.25x   seeded-seq vs seq 1.05x
+end2end   var 0.7064 s
+### ssa_loops procs=8 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.5372 s  best 0.5280 s  (52599 evals)
+par       analysis mean 0.2180 s  best 0.2011 s  (8 rounds, 147544 evals)
+speedup   2.46x (mean seq / mean par)
+end2end   seq 1.2019 s   par 0.8828 s   (parse 0.5904 + bitsets 0.0730 + order + analysis)
+relabel   variables renumbered by first use (0.0533 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+[jc10119@crunchy2 project]$ cat results4.txt
+nohup: ignoring input
+# started Thu Dec 10 12:11:22 AM EST 2026   host crunchy2.cims.nyu.edu   repeat 20   numa 'numactl --interleave=all'
+ 00:11:23 up 6 days,  4:52,  2 users,  load average: 11.51, 41.38, 36.15
+### ssa_chain procs=1 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3854 s  best 0.3799 s  (20551 evals)
+par       analysis mean 0.6508 s  best 0.6410 s  (2 rounds, 41102 evals)
+speedup   0.59x (mean seq / mean par)
+end2end   seq 0.8942 s   par 1.1598 s   (parse 0.3940 + bitsets 0.1134 + order + analysis)
+relabel   variables renumbered by first use (0.0783 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4620 s  best 0.4060 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.3081 s  best 0.2842 s  (2 slices, 20619 slice-evals)
+speedup   var vs seq 1.25x   var vs seeded-seq 1.50x   seeded-seq vs seq 0.83x
+end2end   var 0.8951 s
+### ssa_chain procs=8 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4703 s  best 0.4628 s  (20551 evals)
+par       analysis mean 0.2214 s  best 0.2092 s  (3 rounds, 61653 evals)
+speedup   2.12x (mean seq / mean par)
+end2end   seq 1.5651 s   par 1.3170 s   (parse 0.9516 + bitsets 0.1410 + order + analysis)
+relabel   variables renumbered by first use (0.0964 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5699 s  best 0.5266 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.1144 s  best 0.1119 s  (16 slices, 22133 slice-evals)
+speedup   var vs seq 4.11x   var vs seeded-seq 4.98x   seeded-seq vs seq 0.83x
+end2end   var 1.3051 s
+### ssa_chain procs=30 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3979 s  best 0.3783 s  (20551 evals)
+par       analysis mean 0.1157 s  best 0.1095 s  (3 rounds, 61653 evals)
+speedup   3.44x (mean seq / mean par)
+end2end   seq 2.2761 s   par 1.9934 s   (parse 1.7627 + bitsets 0.1133 + order + analysis)
+relabel   variables renumbered by first use (0.0749 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4707 s  best 0.4438 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0845 s  best 0.0781 s  (60 slices, 26571 slice-evals)
+speedup   var vs seq 4.71x   var vs seeded-seq 5.57x   seeded-seq vs seq 0.85x
+end2end   var 2.0366 s
+### ssa_chain procs=60 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4109 s  best 0.3972 s  (20551 evals)
+par       analysis mean 0.1003 s  best 0.0933 s  (3 rounds, 61653 evals)
+speedup   4.09x (mean seq / mean par)
+end2end   seq 3.1069 s   par 2.7950 s   (parse 2.5692 + bitsets 0.1242 + order + analysis)
+relabel   variables renumbered by first use (0.0822 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4769 s  best 0.4344 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0827 s  best 0.0785 s  (120 slices, 32349 slice-evals)
+speedup   var vs seq 4.97x   var vs seeded-seq 5.77x   seeded-seq vs seq 0.86x
+end2end   var 2.8594 s
+### ssa_loops procs=1 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4524 s  best 0.4368 s  (52599 evals)
+par       analysis mean 1.0888 s  best 1.0626 s  (8 rounds, 147544 evals)
+speedup   0.42x (mean seq / mean par)
+end2end   seq 0.7723 s   par 1.4090 s   (parse 0.2581 + bitsets 0.0605 + order + analysis)
+relabel   variables renumbered by first use (0.0419 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4294 s  best 0.4197 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.3446 s  best 0.3353 s  (2 slices, 66122 slice-evals)
+speedup   var vs seq 1.31x   var vs seeded-seq 1.25x   seeded-seq vs seq 1.05x
+end2end   var 0.7064 s
+### ssa_loops procs=8 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.5372 s  best 0.5280 s  (52599 evals)
+par       analysis mean 0.2180 s  best 0.2011 s  (8 rounds, 147544 evals)
+speedup   2.46x (mean seq / mean par)
+end2end   seq 1.2019 s   par 0.8828 s   (parse 0.5904 + bitsets 0.0730 + order + analysis)
+relabel   variables renumbered by first use (0.0533 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+[jc10119@crunchy2 project]$ cat results4.txt
+nohup: ignoring input
+# started Thu Dec 10 12:11:22 AM EST 2026   host crunchy2.cims.nyu.edu   repeat 20   numa 'numactl --interleave=all'
+ 00:11:23 up 6 days,  4:52,  2 users,  load average: 11.51, 41.38, 36.15
+### ssa_chain procs=1 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3854 s  best 0.3799 s  (20551 evals)
+par       analysis mean 0.6508 s  best 0.6410 s  (2 rounds, 41102 evals)
+speedup   0.59x (mean seq / mean par)
+end2end   seq 0.8942 s   par 1.1598 s   (parse 0.3940 + bitsets 0.1134 + order + analysis)
+relabel   variables renumbered by first use (0.0783 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4620 s  best 0.4060 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.3081 s  best 0.2842 s  (2 slices, 20619 slice-evals)
+speedup   var vs seq 1.25x   var vs seeded-seq 1.50x   seeded-seq vs seq 0.83x
+end2end   var 0.8951 s
+### ssa_chain procs=8 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4703 s  best 0.4628 s  (20551 evals)
+par       analysis mean 0.2214 s  best 0.2092 s  (3 rounds, 61653 evals)
+speedup   2.12x (mean seq / mean par)
+end2end   seq 1.5651 s   par 1.3170 s   (parse 0.9516 + bitsets 0.1410 + order + analysis)
+relabel   variables renumbered by first use (0.0964 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5699 s  best 0.5266 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.1144 s  best 0.1119 s  (16 slices, 22133 slice-evals)
+speedup   var vs seq 4.11x   var vs seeded-seq 4.98x   seeded-seq vs seq 0.83x
+end2end   var 1.3051 s
+### ssa_chain procs=30 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3979 s  best 0.3783 s  (20551 evals)
+par       analysis mean 0.1157 s  best 0.1095 s  (3 rounds, 61653 evals)
+speedup   3.44x (mean seq / mean par)
+end2end   seq 2.2761 s   par 1.9934 s   (parse 1.7627 + bitsets 0.1133 + order + analysis)
+relabel   variables renumbered by first use (0.0749 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4707 s  best 0.4438 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0845 s  best 0.0781 s  (60 slices, 26571 slice-evals)
+speedup   var vs seq 4.71x   var vs seeded-seq 5.57x   seeded-seq vs seq 0.85x
+end2end   var 2.0366 s
+### ssa_chain procs=60 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4109 s  best 0.3972 s  (20551 evals)
+par       analysis mean 0.1003 s  best 0.0933 s  (3 rounds, 61653 evals)
+speedup   4.09x (mean seq / mean par)
+end2end   seq 3.1069 s   par 2.7950 s   (parse 2.5692 + bitsets 0.1242 + order + analysis)
+relabel   variables renumbered by first use (0.0822 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4769 s  best 0.4344 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0827 s  best 0.0785 s  (120 slices, 32349 slice-evals)
+speedup   var vs seq 4.97x   var vs seeded-seq 5.77x   seeded-seq vs seq 0.86x
+end2end   var 2.8594 s
+### ssa_loops procs=1 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4524 s  best 0.4368 s  (52599 evals)
+par       analysis mean 1.0888 s  best 1.0626 s  (8 rounds, 147544 evals)
+speedup   0.42x (mean seq / mean par)
+end2end   seq 0.7723 s   par 1.4090 s   (parse 0.2581 + bitsets 0.0605 + order + analysis)
+relabel   variables renumbered by first use (0.0419 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4294 s  best 0.4197 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.3446 s  best 0.3353 s  (2 slices, 66122 slice-evals)
+speedup   var vs seq 1.31x   var vs seeded-seq 1.25x   seeded-seq vs seq 1.05x
+end2end   var 0.7064 s
+### ssa_loops procs=8 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.5372 s  best 0.5280 s  (52599 evals)
+par       analysis mean 0.2180 s  best 0.2011 s  (8 rounds, 147544 evals)
+speedup   2.46x (mean seq / mean par)
+end2end   seq 1.2019 s   par 0.8828 s   (parse 0.5904 + bitsets 0.0730 + order + analysis)
+relabel   variables renumbered by first use (0.0533 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+[jc10119@crunchy2 project]$ cat results4.txt
+nohup: ignoring input
+# started Thu Dec 10 12:11:22 AM EST 2026   host crunchy2.cims.nyu.edu   repeat 20   numa 'numactl --interleave=all'
+ 00:11:23 up 6 days,  4:52,  2 users,  load average: 11.51, 41.38, 36.15
+### ssa_chain procs=1 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3854 s  best 0.3799 s  (20551 evals)
+par       analysis mean 0.6508 s  best 0.6410 s  (2 rounds, 41102 evals)
+speedup   0.59x (mean seq / mean par)
+end2end   seq 0.8942 s   par 1.1598 s   (parse 0.3940 + bitsets 0.1134 + order + analysis)
+relabel   variables renumbered by first use (0.0783 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4620 s  best 0.4060 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.3081 s  best 0.2842 s  (2 slices, 20619 slice-evals)
+speedup   var vs seq 1.25x   var vs seeded-seq 1.50x   seeded-seq vs seq 0.83x
+end2end   var 0.8951 s
+### ssa_chain procs=8 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4703 s  best 0.4628 s  (20551 evals)
+par       analysis mean 0.2214 s  best 0.2092 s  (3 rounds, 61653 evals)
+speedup   2.12x (mean seq / mean par)
+end2end   seq 1.5651 s   par 1.3170 s   (parse 0.9516 + bitsets 0.1410 + order + analysis)
+relabel   variables renumbered by first use (0.0964 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5699 s  best 0.5266 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.1144 s  best 0.1119 s  (16 slices, 22133 slice-evals)
+speedup   var vs seq 4.11x   var vs seeded-seq 4.98x   seeded-seq vs seq 0.83x
+end2end   var 1.3051 s
+### ssa_chain procs=30 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3979 s  best 0.3783 s  (20551 evals)
+par       analysis mean 0.1157 s  best 0.1095 s  (3 rounds, 61653 evals)
+speedup   3.44x (mean seq / mean par)
+end2end   seq 2.2761 s   par 1.9934 s   (parse 1.7627 + bitsets 0.1133 + order + analysis)
+relabel   variables renumbered by first use (0.0749 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4707 s  best 0.4438 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0845 s  best 0.0781 s  (60 slices, 26571 slice-evals)
+speedup   var vs seq 4.71x   var vs seeded-seq 5.57x   seeded-seq vs seq 0.85x
+end2end   var 2.0366 s
+### ssa_chain procs=60 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4109 s  best 0.3972 s  (20551 evals)
+par       analysis mean 0.1003 s  best 0.0933 s  (3 rounds, 61653 evals)
+speedup   4.09x (mean seq / mean par)
+end2end   seq 3.1069 s   par 2.7950 s   (parse 2.5692 + bitsets 0.1242 + order + analysis)
+relabel   variables renumbered by first use (0.0822 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4769 s  best 0.4344 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0827 s  best 0.0785 s  (120 slices, 32349 slice-evals)
+speedup   var vs seq 4.97x   var vs seeded-seq 5.77x   seeded-seq vs seq 0.86x
+end2end   var 2.8594 s
+### ssa_loops procs=1 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4524 s  best 0.4368 s  (52599 evals)
+par       analysis mean 1.0888 s  best 1.0626 s  (8 rounds, 147544 evals)
+speedup   0.42x (mean seq / mean par)
+end2end   seq 0.7723 s   par 1.4090 s   (parse 0.2581 + bitsets 0.0605 + order + analysis)
+relabel   variables renumbered by first use (0.0419 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4294 s  best 0.4197 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.3446 s  best 0.3353 s  (2 slices, 66122 slice-evals)
+speedup   var vs seq 1.31x   var vs seeded-seq 1.25x   seeded-seq vs seq 1.05x
+end2end   var 0.7064 s
+### ssa_loops procs=8 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.5372 s  best 0.5280 s  (52599 evals)
+par       analysis mean 0.2180 s  best 0.2011 s  (8 rounds, 147544 evals)
+speedup   2.46x (mean seq / mean par)
+end2end   seq 1.2019 s   par 0.8828 s   (parse 0.5904 + bitsets 0.0730 + order + analysis)
+relabel   variables renumbered by first use (0.0533 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+[jc10119@crunchy2 project]$ cat results4.txt
+nohup: ignoring input
+# started Thu Dec 10 12:11:22 AM EST 2026   host crunchy2.cims.nyu.edu   repeat 20   numa 'numactl --interleave=all'
+ 00:11:23 up 6 days,  4:52,  2 users,  load average: 11.51, 41.38, 36.15
+### ssa_chain procs=1 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3854 s  best 0.3799 s  (20551 evals)
+par       analysis mean 0.6508 s  best 0.6410 s  (2 rounds, 41102 evals)
+speedup   0.59x (mean seq / mean par)
+end2end   seq 0.8942 s   par 1.1598 s   (parse 0.3940 + bitsets 0.1134 + order + analysis)
+relabel   variables renumbered by first use (0.0783 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4620 s  best 0.4060 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.3081 s  best 0.2842 s  (2 slices, 20619 slice-evals)
+speedup   var vs seq 1.25x   var vs seeded-seq 1.50x   seeded-seq vs seq 0.83x
+end2end   var 0.8951 s
+### ssa_chain procs=8 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4703 s  best 0.4628 s  (20551 evals)
+par       analysis mean 0.2214 s  best 0.2092 s  (3 rounds, 61653 evals)
+speedup   2.12x (mean seq / mean par)
+end2end   seq 1.5651 s   par 1.3170 s   (parse 0.9516 + bitsets 0.1410 + order + analysis)
+relabel   variables renumbered by first use (0.0964 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5699 s  best 0.5266 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.1144 s  best 0.1119 s  (16 slices, 22133 slice-evals)
+speedup   var vs seq 4.11x   var vs seeded-seq 4.98x   seeded-seq vs seq 0.83x
+end2end   var 1.3051 s
+### ssa_chain procs=30 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3979 s  best 0.3783 s  (20551 evals)
+par       analysis mean 0.1157 s  best 0.1095 s  (3 rounds, 61653 evals)
+speedup   3.44x (mean seq / mean par)
+end2end   seq 2.2761 s   par 1.9934 s   (parse 1.7627 + bitsets 0.1133 + order + analysis)
+relabel   variables renumbered by first use (0.0749 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4707 s  best 0.4438 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0845 s  best 0.0781 s  (60 slices, 26571 slice-evals)
+speedup   var vs seq 4.71x   var vs seeded-seq 5.57x   seeded-seq vs seq 0.85x
+end2end   var 2.0366 s
+### ssa_chain procs=60 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4109 s  best 0.3972 s  (20551 evals)
+par       analysis mean 0.1003 s  best 0.0933 s  (3 rounds, 61653 evals)
+speedup   4.09x (mean seq / mean par)
+end2end   seq 3.1069 s   par 2.7950 s   (parse 2.5692 + bitsets 0.1242 + order + analysis)
+relabel   variables renumbered by first use (0.0822 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4769 s  best 0.4344 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0827 s  best 0.0785 s  (120 slices, 32349 slice-evals)
+speedup   var vs seq 4.97x   var vs seeded-seq 5.77x   seeded-seq vs seq 0.86x
+end2end   var 2.8594 s
+### ssa_loops procs=1 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4524 s  best 0.4368 s  (52599 evals)
+par       analysis mean 1.0888 s  best 1.0626 s  (8 rounds, 147544 evals)
+speedup   0.42x (mean seq / mean par)
+end2end   seq 0.7723 s   par 1.4090 s   (parse 0.2581 + bitsets 0.0605 + order + analysis)
+relabel   variables renumbered by first use (0.0419 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4294 s  best 0.4197 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.3446 s  best 0.3353 s  (2 slices, 66122 slice-evals)
+speedup   var vs seq 1.31x   var vs seeded-seq 1.25x   seeded-seq vs seq 1.05x
+end2end   var 0.7064 s
+### ssa_loops procs=8 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.5372 s  best 0.5280 s  (52599 evals)
+par       analysis mean 0.2180 s  best 0.2011 s  (8 rounds, 147544 evals)
+speedup   2.46x (mean seq / mean par)
+end2end   seq 1.2019 s   par 0.8828 s   (parse 0.5904 + bitsets 0.0730 + order + analysis)
+relabel   variables renumbered by first use (0.0533 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5354 s  best 0.5223 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.0700 s  best 0.0638 s  (16 slices, 83773 slice-evals)
+speedup   var vs seq 7.67x   var vs seeded-seq 7.65x   seeded-seq vs seq 1.00x
+end2end   var 0.7881 s
+### ssa_loops procs=30 unit=1
+[jc10119@crunchy2 project]$ cat results4.txt
+nohup: ignoring input
+# started Thu Dec 10 12:11:22 AM EST 2026   host crunchy2.cims.nyu.edu   repeat 20   numa 'numactl --interleave=all'
+ 00:11:23 up 6 days,  4:52,  2 users,  load average: 11.51, 41.38, 36.15
+### ssa_chain procs=1 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3854 s  best 0.3799 s  (20551 evals)
+par       analysis mean 0.6508 s  best 0.6410 s  (2 rounds, 41102 evals)
+speedup   0.59x (mean seq / mean par)
+end2end   seq 0.8942 s   par 1.1598 s   (parse 0.3940 + bitsets 0.1134 + order + analysis)
+relabel   variables renumbered by first use (0.0783 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4620 s  best 0.4060 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.3081 s  best 0.2842 s  (2 slices, 20619 slice-evals)
+speedup   var vs seq 1.25x   var vs seeded-seq 1.50x   seeded-seq vs seq 0.83x
+end2end   var 0.8951 s
+### ssa_chain procs=8 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4703 s  best 0.4628 s  (20551 evals)
+par       analysis mean 0.2214 s  best 0.2092 s  (3 rounds, 61653 evals)
+speedup   2.12x (mean seq / mean par)
+end2end   seq 1.5651 s   par 1.3170 s   (parse 0.9516 + bitsets 0.1410 + order + analysis)
+relabel   variables renumbered by first use (0.0964 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5699 s  best 0.5266 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.1144 s  best 0.1119 s  (16 slices, 22133 slice-evals)
+speedup   var vs seq 4.11x   var vs seeded-seq 4.98x   seeded-seq vs seq 0.83x
+end2end   var 1.3051 s
+### ssa_chain procs=30 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3979 s  best 0.3783 s  (20551 evals)
+par       analysis mean 0.1157 s  best 0.1095 s  (3 rounds, 61653 evals)
+speedup   3.44x (mean seq / mean par)
+end2end   seq 2.2761 s   par 1.9934 s   (parse 1.7627 + bitsets 0.1133 + order + analysis)
+relabel   variables renumbered by first use (0.0749 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4707 s  best 0.4438 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0845 s  best 0.0781 s  (60 slices, 26571 slice-evals)
+speedup   var vs seq 4.71x   var vs seeded-seq 5.57x   seeded-seq vs seq 0.85x
+end2end   var 2.0366 s
+### ssa_chain procs=60 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4109 s  best 0.3972 s  (20551 evals)
+par       analysis mean 0.1003 s  best 0.0933 s  (3 rounds, 61653 evals)
+speedup   4.09x (mean seq / mean par)
+end2end   seq 3.1069 s   par 2.7950 s   (parse 2.5692 + bitsets 0.1242 + order + analysis)
+relabel   variables renumbered by first use (0.0822 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4769 s  best 0.4344 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0827 s  best 0.0785 s  (120 slices, 32349 slice-evals)
+speedup   var vs seq 4.97x   var vs seeded-seq 5.77x   seeded-seq vs seq 0.86x
+end2end   var 2.8594 s
+### ssa_loops procs=1 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4524 s  best 0.4368 s  (52599 evals)
+par       analysis mean 1.0888 s  best 1.0626 s  (8 rounds, 147544 evals)
+speedup   0.42x (mean seq / mean par)
+end2end   seq 0.7723 s   par 1.4090 s   (parse 0.2581 + bitsets 0.0605 + order + analysis)
+relabel   variables renumbered by first use (0.0419 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4294 s  best 0.4197 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.3446 s  best 0.3353 s  (2 slices, 66122 slice-evals)
+speedup   var vs seq 1.31x   var vs seeded-seq 1.25x   seeded-seq vs seq 1.05x
+end2end   var 0.7064 s
+### ssa_loops procs=8 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.5372 s  best 0.5280 s  (52599 evals)
+par       analysis mean 0.2180 s  best 0.2011 s  (8 rounds, 147544 evals)
+speedup   2.46x (mean seq / mean par)
+end2end   seq 1.2019 s   par 0.8828 s   (parse 0.5904 + bitsets 0.0730 + order + analysis)
+relabel   variables renumbered by first use (0.0533 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5354 s  best 0.5223 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.0700 s  best 0.0638 s  (16 slices, 83773 slice-evals)
+speedup   var vs seq 7.67x   var vs seeded-seq 7.65x   seeded-seq vs seq 1.00x
+end2end   var 0.7881 s
+### ssa_loops procs=30 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+[jc10119@crunchy2 project]$ cat results4.txt
+nohup: ignoring input
+# started Thu Dec 10 12:11:22 AM EST 2026   host crunchy2.cims.nyu.edu   repeat 20   numa 'numactl --interleave=all'
+ 00:11:23 up 6 days,  4:52,  2 users,  load average: 11.51, 41.38, 36.15
+### ssa_chain procs=1 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3854 s  best 0.3799 s  (20551 evals)
+par       analysis mean 0.6508 s  best 0.6410 s  (2 rounds, 41102 evals)
+speedup   0.59x (mean seq / mean par)
+end2end   seq 0.8942 s   par 1.1598 s   (parse 0.3940 + bitsets 0.1134 + order + analysis)
+relabel   variables renumbered by first use (0.0783 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4620 s  best 0.4060 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.3081 s  best 0.2842 s  (2 slices, 20619 slice-evals)
+speedup   var vs seq 1.25x   var vs seeded-seq 1.50x   seeded-seq vs seq 0.83x
+end2end   var 0.8951 s
+### ssa_chain procs=8 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4703 s  best 0.4628 s  (20551 evals)
+par       analysis mean 0.2214 s  best 0.2092 s  (3 rounds, 61653 evals)
+speedup   2.12x (mean seq / mean par)
+end2end   seq 1.5651 s   par 1.3170 s   (parse 0.9516 + bitsets 0.1410 + order + analysis)
+relabel   variables renumbered by first use (0.0964 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5699 s  best 0.5266 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.1144 s  best 0.1119 s  (16 slices, 22133 slice-evals)
+speedup   var vs seq 4.11x   var vs seeded-seq 4.98x   seeded-seq vs seq 0.83x
+end2end   var 1.3051 s
+### ssa_chain procs=30 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3979 s  best 0.3783 s  (20551 evals)
+par       analysis mean 0.1157 s  best 0.1095 s  (3 rounds, 61653 evals)
+speedup   3.44x (mean seq / mean par)
+end2end   seq 2.2761 s   par 1.9934 s   (parse 1.7627 + bitsets 0.1133 + order + analysis)
+relabel   variables renumbered by first use (0.0749 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4707 s  best 0.4438 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0845 s  best 0.0781 s  (60 slices, 26571 slice-evals)
+speedup   var vs seq 4.71x   var vs seeded-seq 5.57x   seeded-seq vs seq 0.85x
+end2end   var 2.0366 s
+### ssa_chain procs=60 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4109 s  best 0.3972 s  (20551 evals)
+par       analysis mean 0.1003 s  best 0.0933 s  (3 rounds, 61653 evals)
+speedup   4.09x (mean seq / mean par)
+end2end   seq 3.1069 s   par 2.7950 s   (parse 2.5692 + bitsets 0.1242 + order + analysis)
+relabel   variables renumbered by first use (0.0822 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4769 s  best 0.4344 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0827 s  best 0.0785 s  (120 slices, 32349 slice-evals)
+speedup   var vs seq 4.97x   var vs seeded-seq 5.77x   seeded-seq vs seq 0.86x
+end2end   var 2.8594 s
+### ssa_loops procs=1 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4524 s  best 0.4368 s  (52599 evals)
+par       analysis mean 1.0888 s  best 1.0626 s  (8 rounds, 147544 evals)
+speedup   0.42x (mean seq / mean par)
+end2end   seq 0.7723 s   par 1.4090 s   (parse 0.2581 + bitsets 0.0605 + order + analysis)
+relabel   variables renumbered by first use (0.0419 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4294 s  best 0.4197 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.3446 s  best 0.3353 s  (2 slices, 66122 slice-evals)
+speedup   var vs seq 1.31x   var vs seeded-seq 1.25x   seeded-seq vs seq 1.05x
+end2end   var 0.7064 s
+### ssa_loops procs=8 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.5372 s  best 0.5280 s  (52599 evals)
+par       analysis mean 0.2180 s  best 0.2011 s  (8 rounds, 147544 evals)
+speedup   2.46x (mean seq / mean par)
+end2end   seq 1.2019 s   par 0.8828 s   (parse 0.5904 + bitsets 0.0730 + order + analysis)
+relabel   variables renumbered by first use (0.0533 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5354 s  best 0.5223 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.0700 s  best 0.0638 s  (16 slices, 83773 slice-evals)
+speedup   var vs seq 7.67x   var vs seeded-seq 7.65x   seeded-seq vs seq 1.00x
+end2end   var 0.7881 s
+### ssa_loops procs=30 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+[jc10119@crunchy2 project]$ tail -n 3 results4.txt
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+[jc10119@crunchy2 project]$ tail -n 3 results4.txt
+grep -c "^###" results4.txt
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+9
+[jc10119@crunchy2 project]$ grep -c "^###" results4.txt
+13
+[jc10119@crunchy2 project]$ grep -c "^###" results4.txt
+13
+[jc10119@crunchy2 project]$ grep -c "^###" results4.txt
+15
+[jc10119@crunchy2 project]$ grep -c "^###" results4.txt
+20
+[1]+  Done                    nohup ./run_sweep.sh relabel > results4.txt 2>&1
+[jc10119@crunchy2 project]$ cat results4.txt
+nohup: ignoring input
+# started Thu Dec 10 12:11:22 AM EST 2026   host crunchy2.cims.nyu.edu   repeat 20   numa 'numactl --interleave=all'
+ 00:11:23 up 6 days,  4:52,  2 users,  load average: 11.51, 41.38, 36.15
+### ssa_chain procs=1 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3854 s  best 0.3799 s  (20551 evals)
+par       analysis mean 0.6508 s  best 0.6410 s  (2 rounds, 41102 evals)
+speedup   0.59x (mean seq / mean par)
+end2end   seq 0.8942 s   par 1.1598 s   (parse 0.3940 + bitsets 0.1134 + order + analysis)
+relabel   variables renumbered by first use (0.0783 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4620 s  best 0.4060 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.3081 s  best 0.2842 s  (2 slices, 20619 slice-evals)
+speedup   var vs seq 1.25x   var vs seeded-seq 1.50x   seeded-seq vs seq 0.83x
+end2end   var 0.8951 s
+### ssa_chain procs=8 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4703 s  best 0.4628 s  (20551 evals)
+par       analysis mean 0.2214 s  best 0.2092 s  (3 rounds, 61653 evals)
+speedup   2.12x (mean seq / mean par)
+end2end   seq 1.5651 s   par 1.3170 s   (parse 0.9516 + bitsets 0.1410 + order + analysis)
+relabel   variables renumbered by first use (0.0964 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5699 s  best 0.5266 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.1144 s  best 0.1119 s  (16 slices, 22133 slice-evals)
+speedup   var vs seq 4.11x   var vs seeded-seq 4.98x   seeded-seq vs seq 0.83x
+end2end   var 1.3051 s
+### ssa_chain procs=30 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.3979 s  best 0.3783 s  (20551 evals)
+par       analysis mean 0.1157 s  best 0.1095 s  (3 rounds, 61653 evals)
+speedup   3.44x (mean seq / mean par)
+end2end   seq 2.2761 s   par 1.9934 s   (parse 1.7627 + bitsets 0.1133 + order + analysis)
+relabel   variables renumbered by first use (0.0749 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4707 s  best 0.4438 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0845 s  best 0.0781 s  (60 slices, 26571 slice-evals)
+speedup   var vs seq 4.71x   var vs seeded-seq 5.57x   seeded-seq vs seq 0.85x
+end2end   var 2.0366 s
+### ssa_chain procs=60 unit=1
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  edges 27400
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4109 s  best 0.3972 s  (20551 evals)
+par       analysis mean 0.1003 s  best 0.0933 s  (3 rounds, 61653 evals)
+speedup   4.09x (mean seq / mean par)
+end2end   seq 3.1069 s   par 2.7950 s   (parse 2.5692 + bitsets 0.1242 + order + analysis)
+relabel   variables renumbered by first use (0.0822 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4769 s  best 0.4344 s  (sequential, seeded worklist; 20551 evals)
+var       analysis mean 0.0827 s  best 0.0785 s  (120 slices, 32349 slice-evals)
+speedup   var vs seq 4.97x   var vs seeded-seq 5.77x   seeded-seq vs seq 0.86x
+end2end   var 2.8594 s
+### ssa_loops procs=1 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4524 s  best 0.4368 s  (52599 evals)
+par       analysis mean 1.0888 s  best 1.0626 s  (8 rounds, 147544 evals)
+speedup   0.42x (mean seq / mean par)
+end2end   seq 0.7723 s   par 1.4090 s   (parse 0.2581 + bitsets 0.0605 + order + analysis)
+relabel   variables renumbered by first use (0.0419 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4294 s  best 0.4197 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.3446 s  best 0.3353 s  (2 slices, 66122 slice-evals)
+speedup   var vs seq 1.31x   var vs seeded-seq 1.25x   seeded-seq vs seq 1.05x
+end2end   var 0.7064 s
+### ssa_loops procs=8 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.5372 s  best 0.5280 s  (52599 evals)
+par       analysis mean 0.2180 s  best 0.2011 s  (8 rounds, 147544 evals)
+speedup   2.46x (mean seq / mean par)
+end2end   seq 1.2019 s   par 0.8828 s   (parse 0.5904 + bitsets 0.0730 + order + analysis)
+relabel   variables renumbered by first use (0.0533 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5354 s  best 0.5223 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.0700 s  best 0.0638 s  (16 slices, 83773 slice-evals)
+speedup   var vs seq 7.67x   var vs seeded-seq 7.65x   seeded-seq vs seq 1.00x
+end2end   var 0.7881 s
+### ssa_loops procs=30 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4695 s  best 0.4639 s  (52599 evals)
+par       analysis mean 0.1055 s  best 0.1005 s  (9 rounds, 165987 evals)
+speedup   4.45x (mean seq / mean par)
+end2end   seq 1.7614 s   par 1.3983 s   (parse 1.2295 + bitsets 0.0608 + order + analysis)
+relabel   variables renumbered by first use (0.0489 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4479 s  best 0.4304 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.0515 s  best 0.0491 s  (60 slices, 120570 slice-evals)
+speedup   var vs seq 9.12x   var vs seeded-seq 8.70x   seeded-seq vs seq 1.05x
+end2end   var 1.3934 s
+### ssa_loops procs=60 unit=1
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  edges 23407
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4803 s  best 0.4718 s  (52599 evals)
+par       analysis mean 0.0894 s  best 0.0838 s  (9 rounds, 165987 evals)
+speedup   5.37x (mean seq / mean par)
+end2end   seq 2.2754 s   par 1.8838 s   (parse 1.7251 + bitsets 0.0681 + order + analysis)
+relabel   variables renumbered by first use (0.0485 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4682 s  best 0.4419 s  (sequential, seeded worklist; 49876 evals)
+var       analysis mean 0.0492 s  best 0.0457 s  (120 slices, 161686 slice-evals)
+speedup   var vs seq 9.77x   var vs seeded-seq 9.52x   seeded-seq vs seq 1.03x
+end2end   var 1.8936 s
+### ssa_mixed procs=1 unit=1
+file      inputs/ssa_mixed.cfg
+blocks    22302  vars 21899  edges 28906
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4655 s  best 0.4354 s  (39884 evals)
+par       analysis mean 1.4378 s  best 1.3988 s  (7 rounds, 156114 evals)
+speedup   0.32x (mean seq / mean par)
+end2end   seq 0.9019 s   par 1.8735 s   (parse 0.3464 + bitsets 0.0873 + order + analysis)
+relabel   variables renumbered by first use (0.0619 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4294 s  best 0.4235 s  (sequential, seeded worklist; 38739 evals)
+var       analysis mean 0.4311 s  best 0.4170 s  (2 slices, 66051 slice-evals)
+speedup   var vs seq 1.08x   var vs seeded-seq 1.00x   seeded-seq vs seq 1.08x
+end2end   var 0.9281 s
+### ssa_mixed procs=8 unit=1
+file      inputs/ssa_mixed.cfg
+blocks    22302  vars 21899  edges 28906
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.5551 s  best 0.5375 s  (39884 evals)
+par       analysis mean 0.2842 s  best 0.2660 s  (7 rounds, 156114 evals)
+speedup   1.95x (mean seq / mean par)
+end2end   seq 1.4862 s   par 1.2142 s   (parse 0.8176 + bitsets 0.1097 + order + analysis)
+relabel   variables renumbered by first use (0.0683 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.5366 s  best 0.5248 s  (sequential, seeded worklist; 38739 evals)
+var       analysis mean 0.0974 s  best 0.0943 s  (16 slices, 70550 slice-evals)
+speedup   var vs seq 5.70x   var vs seeded-seq 5.51x   seeded-seq vs seq 1.03x
+end2end   var 1.0955 s
+### ssa_mixed procs=30 unit=1
+file      inputs/ssa_mixed.cfg
+blocks    22302  vars 21899  edges 28906
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4663 s  best 0.4408 s  (39884 evals)
+par       analysis mean 0.1344 s  best 0.1291 s  (7 rounds, 156114 evals)
+speedup   3.47x (mean seq / mean par)
+end2end   seq 2.0741 s   par 1.7410 s   (parse 1.5123 + bitsets 0.0927 + order + analysis)
+relabel   variables renumbered by first use (0.0693 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4578 s  best 0.4412 s  (sequential, seeded worklist; 38739 evals)
+var       analysis mean 0.0728 s  best 0.0683 s  (60 slices, 85912 slice-evals)
+speedup   var vs seq 6.40x   var vs seeded-seq 6.29x   seeded-seq vs seq 1.02x
+end2end   var 1.7505 s
+### ssa_mixed procs=60 unit=1
+file      inputs/ssa_mixed.cfg
+blocks    22302  vars 21899  edges 28906
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.4934 s  best 0.4614 s  (39884 evals)
+par       analysis mean 0.1129 s  best 0.1046 s  (7 rounds, 156114 evals)
+speedup   4.37x (mean seq / mean par)
+end2end   seq 2.9399 s   par 2.5595 s   (parse 2.3442 + bitsets 0.1010 + order + analysis)
+relabel   variables renumbered by first use (0.0682 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.4760 s  best 0.4625 s  (sequential, seeded worklist; 38739 evals)
+var       analysis mean 0.0704 s  best 0.0669 s  (120 slices, 105199 slice-evals)
+speedup   var vs seq 7.00x   var vs seeded-seq 6.76x   seeded-seq vs seq 1.04x
+end2end   var 2.5864 s
+### alloca_mixed_v8192 procs=1 unit=1
+file      inputs/alloca_mixed_v8192.cfg
+blocks    100083  vars 8197  edges 129742
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.8476 s  best 0.8261 s  (182846 evals)
+par       analysis mean 2.5174 s  best 2.4983 s  (7 rounds, 700581 evals)
+speedup   0.34x (mean seq / mean par)
+end2end   seq 2.4082 s   par 4.0775 s   (parse 1.3865 + bitsets 0.1643 + order + analysis)
+relabel   variables renumbered by first use (0.1381 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.8551 s  best 0.8373 s  (sequential, seeded worklist; 175010 evals)
+var       analysis mean 0.9472 s  best 0.9271 s  (2 slices, 320413 slice-evals)
+speedup   var vs seq 0.89x   var vs seeded-seq 0.90x   seeded-seq vs seq 0.99x
+end2end   var 2.6432 s
+### alloca_mixed_v8192 procs=8 unit=1
+file      inputs/alloca_mixed_v8192.cfg
+blocks    100083  vars 8197  edges 129742
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 1.0545 s  best 1.0191 s  (182846 evals)
+par       analysis mean 0.7802 s  best 0.6823 s  (12 rounds, 1200996 evals)
+speedup   1.35x (mean seq / mean par)
+end2end   seq 4.2191 s   par 3.9443 s   (parse 2.9599 + bitsets 0.1927 + order + analysis)
+relabel   variables renumbered by first use (0.1819 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 1.0276 s  best 1.0118 s  (sequential, seeded worklist; 175010 evals)
+var       analysis mean 0.4772 s  best 0.4546 s  (16 slices, 2015757 slice-evals)
+speedup   var vs seq 2.21x   var vs seeded-seq 2.15x   seeded-seq vs seq 1.03x
+end2end   var 3.8206 s
+### alloca_mixed_v8192 procs=30 unit=1
+file      inputs/alloca_mixed_v8192.cfg
+blocks    100083  vars 8197  edges 129742
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.8924 s  best 0.8704 s  (182846 evals)
+par       analysis mean 0.5817 s  best 0.5585 s  (25 rounds, 2502075 evals)
+speedup   1.53x (mean seq / mean par)
+end2end   seq 6.6998 s   par 6.3886 s   (parse 5.6224 + bitsets 0.1751 + order + analysis)
+relabel   variables renumbered by first use (0.1482 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.8810 s  best 0.8721 s  (sequential, seeded worklist; 175010 evals)
+var       analysis mean 0.3262 s  best 0.3156 s  (60 slices, 6961965 slice-evals)
+speedup   var vs seq 2.74x   var vs seeded-seq 2.70x   seeded-seq vs seq 1.01x
+end2end   var 6.2795 s
+### alloca_mixed_v8192 procs=60 unit=1
+file      inputs/alloca_mixed_v8192.cfg
+blocks    100083  vars 8197  edges 129742
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.9136 s  best 0.8697 s  (182846 evals)
+par       analysis mean 0.6745 s  best 0.6417 s  (45 rounds, 4503735 evals)
+speedup   1.35x (mean seq / mean par)
+end2end   seq 10.2978 s   par 10.0582 s   (parse 9.1890 + bitsets 0.1848 + order + analysis)
+relabel   variables renumbered by first use (0.1542 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.8959 s  best 0.8693 s  (sequential, seeded worklist; 175010 evals)
+var       analysis mean 0.3022 s  best 0.2876 s  (120 slices, 13650014 slice-evals)
+speedup   var vs seq 3.02x   var vs seeded-seq 2.96x   seeded-seq vs seq 1.02x
+end2end   var 9.8381 s
+### alloca_mixed_v1024 procs=1 unit=1
+file      inputs/alloca_mixed_v1024.cfg
+blocks    100083  vars 1029  edges 129742
+procs     1  chunks 2  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.1906 s  best 0.1831 s  (182807 evals)
+par       analysis mean 0.5038 s  best 0.4784 s  (7 rounds, 700581 evals)
+speedup   0.38x (mean seq / mean par)
+end2end   seq 1.5644 s   par 1.8774 s   (parse 1.3261 + bitsets 0.0385 + order + analysis)
+relabel   variables renumbered by first use (0.0428 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.1650 s  best 0.1599 s  (sequential, seeded worklist; 175010 evals)
+var       analysis mean 0.2359 s  best 0.2297 s  (2 slices, 324140 slice-evals)
+speedup   var vs seq 0.81x   var vs seeded-seq 0.70x   seeded-seq vs seq 1.16x
+end2end   var 1.6504 s
+### alloca_mixed_v1024 procs=8 unit=1
+file      inputs/alloca_mixed_v1024.cfg
+blocks    100083  vars 1029  edges 129742
+procs     8  chunks 16  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.2274 s  best 0.2237 s  (182807 evals)
+par       analysis mean 0.0995 s  best 0.0899 s  (8 rounds, 800664 evals)
+speedup   2.29x (mean seq / mean par)
+end2end   seq 3.2711 s   par 3.1429 s   (parse 2.9872 + bitsets 0.0447 + order + analysis)
+relabel   variables renumbered by first use (0.0584 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.2071 s  best 0.2010 s  (sequential, seeded worklist; 175010 evals)
+var       analysis mean 0.1550 s  best 0.1388 s  (16 slices, 2041310 slice-evals)
+speedup   var vs seq 1.47x   var vs seeded-seq 1.34x   seeded-seq vs seq 1.10x
+end2end   var 3.2547 s
+### alloca_mixed_v1024 procs=30 unit=1
+file      inputs/alloca_mixed_v1024.cfg
+blocks    100083  vars 1029  edges 129742
+procs     30  chunks 60  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.2015 s  best 0.1922 s  (182807 evals)
+par       analysis mean 0.0485 s  best 0.0454 s  (9 rounds, 900747 evals)
+speedup   4.15x (mean seq / mean par)
+end2end   seq 6.6898 s   par 6.5369 s   (parse 6.4401 + bitsets 0.0389 + order + analysis)
+relabel   variables renumbered by first use (0.0450 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.1713 s  best 0.1625 s  (sequential, seeded worklist; 175010 evals)
+var       analysis mean 0.0826 s  best 0.0767 s  (17 slices, 2153003 slice-evals)
+speedup   var vs seq 2.44x   var vs seeded-seq 2.07x   seeded-seq vs seq 1.18x
+end2end   var 6.6141 s
+### alloca_mixed_v1024 procs=60 unit=1
+file      inputs/alloca_mixed_v1024.cfg
+blocks    100083  vars 1029  edges 129742
+procs     60  chunks 120  repeat 20
+check     parallel result == baseline result
+check     parallel result satisfies the equations
+seq       analysis mean 0.2133 s  best 0.2100 s  (182807 evals)
+par       analysis mean 0.0450 s  best 0.0421 s  (11 rounds, 1100913 evals)
+speedup   4.74x (mean seq / mean par)
+end2end   seq 9.2441 s   par 9.0757 s   (parse 8.9797 + bitsets 0.0415 + order + analysis)
+relabel   variables renumbered by first use (0.0484 s incl. rebuilding bitsets)
+check     variable-partitioned (relabelled) has the same live-bit count as the baseline
+check     variable-partitioned result satisfies the equations
+seeded    analysis mean 0.1856 s  best 0.1778 s  (sequential, seeded worklist; 175010 evals)
+var       analysis mean 0.0844 s  best 0.0793 s  (17 slices, 2153003 slice-evals)
+speedup   var vs seq 2.53x   var vs seeded-seq 2.20x   seeded-seq vs seq 1.15x
+end2end   var 9.1614 s
+# finished Thu Dec 10 12:26:27 AM EST 2026

@@ -642,6 +642,52 @@ val _ =
   end
 
 (* ---------------------------------------------------------------------- *)
+(* Variable relabelling                                                    *)
+(* ---------------------------------------------------------------------- *)
+
+val _ =
+  let
+    fun one (tag, g) =
+      let
+        val nv = Cfg.num_vars g
+        val (g2, perm) = Relabel.relabel g
+        val inv = Array.array (nv, 0)
+        val _ = Array.appi (fn (old, nw) => Array.update (inv, nw, old)) perm
+        val p2 = LiveProblem.build g2
+        val oracle = LivenessSpec.oracle g
+      in
+        check (tag ^ ": relabel perm is a permutation")
+          (Cfg.sort_unique (int_list perm) = range nv);
+        check (tag ^ ": relabel keeps the block structure")
+          (#succ_ids g2 = #succ_ids g andalso #use_off g2 = #use_off g andalso #def_off g2 = #def_off g);
+        List.app
+          (fn (k, u) =>
+             let
+               val (r, _) = VarLiveness.solve {parts = k, unit_words = u} (VarLiveness.prepare p2)
+               val back = LiveProblem.to_solution r
+               fun unmap sets = Array.tabulate (Array.length sets, fn b => Relabel.unpermute_list inv (Array.sub (sets, b)))
+               val mapped = {live_in = unmap (#live_in back), live_out = unmap (#live_out back)}
+               val t = tag ^ " relabelled parts=" ^ Int.toString k
+             in
+               check (t ^ ": mapped back == oracle") (LivenessSpec.equal (mapped, oracle));
+               check_msg (t ^ ": equations") (LiveProblem.check_equations (p2, r));
+               check (t ^ ": same live-bit count")
+                 (LiveProblem.checksum r = LiveProblem.checksum (#1 (SeqLiveness.solve (SeqLiveness.prepare (LiveProblem.build g)))))
+             end)
+          [(1, 1), (3, 1), (100, 1), (4, 8)]
+      end
+  in
+    List.app (fn {name, text, ...} =>
+                case parse_opt text of NONE => () | SOME g => one ("relabel " ^ name, g)) examples;
+    List.app (fn i =>
+                case parse_opt (random_cfg_text_sized 8 6) of
+                  NONE => () | SOME g => one ("relabel rand" ^ Int.toString i, g)) (range 80);
+    List.app (fn i =>
+                case parse_opt (random_cfg_text_sized 40 300) of
+                  NONE => () | SOME g => one ("relabel randwide" ^ Int.toString i, g)) (range 40)
+  end
+
+(* ---------------------------------------------------------------------- *)
 
 val _ =
   ( print ("passed " ^ Int.toString (!passed) ^ ", failed " ^ Int.toString (!failed) ^ "\n")

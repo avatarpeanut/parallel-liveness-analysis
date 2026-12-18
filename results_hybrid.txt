@@ -1,0 +1,54 @@
+nohup: ignoring input
+# started Fri Dec 18 04:56:49 AM EST 2026   host crunchy2.cims.nyu.edu   repeat 20   numa 'numactl --interleave=all'
+ 04:56:49 up 14 days,  9:38,  1 user,  load average: 0.39, 0.34, 0.24
+### alloca_mixed_v1024 procs=30
+file      inputs/alloca_mixed_v1024.cfg
+blocks    100083  vars 1029  ratio 0.010
+procs     30  repeat 20
+decision  block (threshold 0.050)
+check     chosen solver result == baseline result
+seq       analysis mean 0.1966 s  best 0.1872 s
+hybrid    analysis mean 0.0488 s  best 0.0433 s  (block, 11 rounds, 1100913 evals)
+speedup   4.03x (mean seq / mean hybrid)
+end2end   seq 5.5075 s   hybrid 5.3188 s
+### alloca_mixed_v8192 procs=30
+file      inputs/alloca_mixed_v8192.cfg
+blocks    100083  vars 8197  ratio 0.082
+procs     30  repeat 20
+decision  variable (threshold 0.050)
+check     chosen solver (relabelled) has the same live-bit count as the baseline
+seq       analysis mean 0.8668 s  best 0.8258 s
+hybrid    analysis mean 0.2587 s  best 0.2487 s  (variable, 17 slices, 2126943 slice-evals)
+speedup   3.35x (mean seq / mean hybrid)
+end2end   seq 6.7929 s   hybrid 6.2223 s
+### ssa_chain procs=30
+file      inputs/ssa_chain.cfg
+blocks    20551  vars 29381  ratio 1.430
+procs     30  repeat 20
+decision  variable (threshold 0.050)
+check     chosen solver (relabelled) has the same live-bit count as the baseline
+seq       analysis mean 0.3927 s  best 0.3807 s
+hybrid    analysis mean 0.0818 s  best 0.0765 s  (variable, 58 slices, 26193 slice-evals)
+speedup   4.80x (mean seq / mean hybrid)
+end2end   seq 2.4383 s   hybrid 2.1296 s
+### ssa_loops procs=30
+file      inputs/ssa_loops.cfg
+blocks    18443  vars 17660  ratio 0.958
+procs     30  repeat 20
+decision  variable (threshold 0.050)
+check     chosen solver (relabelled) has the same live-bit count as the baseline
+seq       analysis mean 0.4334 s  best 0.4205 s
+hybrid    analysis mean 0.0500 s  best 0.0468 s  (variable, 35 slices, 97889 slice-evals)
+speedup   8.67x (mean seq / mean hybrid)
+end2end   seq 1.7906 s   hybrid 1.4057 s
+### ssa_mixed procs=30
+file      inputs/ssa_mixed.cfg
+blocks    22302  vars 21899  ratio 0.982
+procs     30  repeat 20
+decision  variable (threshold 0.050)
+check     chosen solver (relabelled) has the same live-bit count as the baseline
+seq       analysis mean 0.4310 s  best 0.4141 s
+hybrid    analysis mean 0.0693 s  best 0.0641 s  (variable, 43 slices, 79624 slice-evals)
+speedup   6.22x (mean seq / mean hybrid)
+end2end   seq 2.1585 s   hybrid 1.8054 s
+# finished Fri Dec 18 04:58:30 AM EST 2026

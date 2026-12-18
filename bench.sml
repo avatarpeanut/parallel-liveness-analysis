@@ -4,6 +4,9 @@
  * Usage (MaPLe):  ./bench @mpl procs 8 -- <file.cfg> [--chunks C] [--parts K] [--repeat K] [--stale]
  *   --parts K   number of variable slices for the variable-partitioned solver
  *               (default: 4 * procs)
+ *   --relabel   renumber variables by first use before the variable-partitioned
+ *               solver (see Relabel.sml); the sequential and block-parallel
+ *               solvers still use the original numbering
  *   --unit W    slice granularity in 64-bit words (default 8 = one cache line;
  *               use 1 or 2 for inputs with few variables, so they can split
  *               into more slices)
@@ -18,6 +21,7 @@
 fun die msg = (print (msg ^ "\n"); OS.Process.exit OS.Process.failure)
 
 val procs = Concurrency.numberOfProcessors
+val do_relabel = List.exists (fn a => a = "--relabel") (CommandLine.arguments ())
 
 val (file, chunks, parts_opt, unit_w, repeat, stale) =
   let
@@ -40,13 +44,14 @@ val (file, chunks, parts_opt, unit_w, repeat, stale) =
           (case Int.fromString c of
              SOME x => parse (rest, file, ch, pt, x, rep, st)
            | NONE => die "bad --unit")
+      | "--relabel" :: rest => parse (rest, file, ch, pt, un, rep, st)
       | "--stale" :: rest => parse (rest, file, ch, pt, un, rep, true)
       | f :: rest => parse (rest, SOME f, ch, pt, un, rep, st)
   in
     case parse (CommandLine.arguments (), NONE, NONE, NONE, 8, 10, false) of
       (SOME f, ch, pt, un, r, s) =>
         (f, (case ch of SOME c => c | NONE => 4 * procs), (case pt of SOME c => c | NONE => 4 * procs), un, r, s)
-    | _ => die "Usage: ./bench <file.cfg> [--chunks C] [--parts K] [--unit W] [--repeat K] [--stale]"
+    | _ => die "Usage: ./bench <file.cfg> [--chunks C] [--parts K] [--unit W] [--relabel] [--repeat K] [--stale]"
   end
 
 fun secs (t: Time.time) = Real.fmt (StringCvt.FIX (SOME 4)) (Time.toReal t)
@@ -109,16 +114,33 @@ val _ = print ("end2end   seq " ^ secs e2e_seq ^ " s   par " ^ secs e2e_par
                ^ " s   (parse " ^ secs t_parse ^ " + bitsets " ^ secs t_build ^ " + order + analysis)\n")
 
 (* ---- variable-partitioned solver ---- *)
-val (vprep, t_vorder) = timed (fn () => VarLiveness.prepare p)
+(* with --relabel the variable solver works on a copy of the problem whose
+ * variables are renumbered by first use; the renumbering time is counted as
+ * part of its setup *)
+val ((pv, relabel_ok), t_relabel) =
+  timed (fn () =>
+    if do_relabel then
+      let val (g2, _) = Relabel.relabel g in (LiveProblem.build g2, true) end
+    else (p, false))
+val (vprep, t_vorder) = timed (fn () => VarLiveness.prepare pv)
 val vcfg_par = {parts = parts_opt, unit_words = unit_w}
 val vcfg_one = {parts = 1, unit_words = unit_w}
+val _ = if relabel_ok then print ("relabel   variables renumbered by first use (" ^ secs t_relabel ^ " s incl. rebuilding bitsets)\n") else ()
 
 val (var_res, var_stats) = VarLiveness.solve vcfg_par vprep
+(* A relabelled result cannot be compared bit for bit with the baseline's, but
+ * it is exactly right if it satisfies both equations (so it contains the least
+ * fixed point) and has the same number of live bits as the baseline (so it
+ * cannot contain more). *)
 val _ =
-  if LiveProblem.equal (seq_res, var_res) then print "check     variable-partitioned result == baseline result\n"
+  if relabel_ok then
+    (if LiveProblem.checksum var_res = LiveProblem.checksum seq_res
+     then print "check     variable-partitioned (relabelled) has the same live-bit count as the baseline\n"
+     else die "check     MISMATCH: relabelled result has a different live-bit count")
+  else if LiveProblem.equal (seq_res, var_res) then print "check     variable-partitioned result == baseline result\n"
   else die "check     MISMATCH between variable-partitioned and baseline results"
 val _ =
-  case LiveProblem.check_equations (p, var_res) of
+  case LiveProblem.check_equations (pv, var_res) of
     NONE => print "check     variable-partitioned result satisfies the equations\n"
   | SOME m => die ("check     FAILED: " ^ m)
 
@@ -137,4 +159,4 @@ val _ = print ("var       analysis mean " ^ secs mv ^ " s  best " ^ secs (best v
                ^ Int.toString (#evals var_stats) ^ " slice-evals)\n")
 val _ = print ("speedup   var vs seq " ^ ratio (ms, mv) ^ "x   var vs seeded-seq " ^ ratio (m1, mv)
                ^ "x   seeded-seq vs seq " ^ ratio (ms, m1) ^ "x\n")
-val _ = print ("end2end   var " ^ secs (Time.+ (Time.+ (t_parse, t_build), Time.+ (t_vorder, mv))) ^ " s\n")
+val _ = print ("end2end   var " ^ secs (Time.+ (Time.+ (t_parse, t_build), Time.+ (t_relabel, Time.+ (t_vorder, mv)))) ^ " s\n")

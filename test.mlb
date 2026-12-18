@@ -6,4 +6,5 @@ LiveProblem.sml
 SeqLiveness.sml
 ParLiveness.sml
 VarLiveness.sml
+Relabel.sml
 test.sml
